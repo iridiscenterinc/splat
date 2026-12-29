@@ -14,8 +14,8 @@
 
 ## Code-Navigation
 
-- Für Rust-Code das LSP-Tool (Plugin `rust-analyzer-lsp`) nutzen, wo es um die Bedeutung eines Symbols geht: Definition, alle Verwendungen, Implementierungen eines Traits, Aufrufer und Aufgerufene, Typ eines Ausdrucks. Insbesondere vor dem Umbenennen, Entfernen oder Ändern einer Signatur `findReferences` verwenden und mit `rg` ergänzen.
-- Das LSP sieht keinen Code hinter `#[cfg(feature = "selftest")]`, also nichts in `src/editor/selftest/`. Verwendungen dort findet nur `rg -w <name> src crates`.
+- Für Rust-Code die Code-Werkzeuge von Dangos MCP-Server (`mcp__dango__*`) nutzen, wo es um die Bedeutung eines Symbols geht: Definition (`definition`), alle Verwendungen (`references`), Implementierungen eines Traits (`implementations`), Aufrufer und Aufgerufene (`callers`), Typ eines Ausdrucks (`hover`). Insbesondere vor dem Umbenennen, Entfernen oder Ändern einer Signatur `references` verwenden und mit `rg` ergänzen.
+- Dangos Language Server sieht keinen Code hinter `#[cfg(feature = "selftest")]`, also nichts in `src/editor/selftest/`. Verwendungen dort findet nur `rg -w <name> src crates`.
 - `rg` bleibt richtig für Freitext, Kommentare, Übersetzungstabellen, Nicht-Rust-Dateien und einfache Treffer, `ast-grep` für Strukturmuster.
-- Ist das LSP-Tool nicht geladen, zuerst per ToolSearch `select:LSP` holen. Liefert es einen Fehler oder unerwartet nichts (etwa während der Server noch indiziert), mit `rg` gegenprüfen, statt daraus „keine Verwendungen“ zu schliessen.
-- LSP-Ergebnisse ersetzen weder `make check` noch die Tests.
+- Sind die Werkzeuge nur mit Namen gelistet, zuerst per ToolSearch laden (`select:mcp__dango__references`). Fehlen sie, mit `rg` und `ast-grep` arbeiten. Melden sie einen Fehler oder unerwartet nichts (etwa während der Server noch indiziert), später wiederholen oder mit `rg` gegenprüfen, statt daraus „keine Verwendungen“ zu schliessen.
+- Ihre Ergebnisse ersetzen weder `make check` noch die Tests.
